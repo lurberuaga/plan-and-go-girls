@@ -1,0 +1,86 @@
+[
+  {
+    "capability": "code",
+    "source": "Lovable TanStack Start project (code archive)",
+    "outcome": "migrate",
+    "status": "pending",
+    "next_action": "Source imported and builds; run tests and verify the remaining flows"
+  },
+  {
+    "capability": "schema",
+    "source": "none (browser localStorage, key plan-and-go-v1)",
+    "outcome": "not_applicable",
+    "status": "verified",
+    "next_action": "none"
+  },
+  {
+    "capability": "records",
+    "source": "none (catalogue data in src/lib/data.ts)",
+    "outcome": "not_applicable",
+    "status": "verified",
+    "next_action": "none"
+  },
+  {
+    "capability": "auth identities",
+    "source": "none (local demo login in store.ts, no accounts)",
+    "outcome": "not_applicable",
+    "status": "verified",
+    "next_action": "none"
+  },
+  {
+    "capability": "authorization",
+    "source": "none",
+    "outcome": "not_applicable",
+    "status": "verified",
+    "next_action": "none"
+  },
+  {
+    "capability": "uploaded file bytes",
+    "source": "6 brand images re-uploaded to this project and 40 photos bundled in src/assets/photos; brand images checked on /login, /comienzo and /bienvenida",
+    "outcome": "migrate",
+    "status": "verified",
+    "next_action": "none"
+  },
+  {
+    "capability": "external providers",
+    "source": "OpenStreetMap tiles via Leaflet and Open-Meteo (no key)",
+    "outcome": "preserve",
+    "status": "pending",
+    "next_action": "Verify safe representative paths"
+  },
+  {
+    "capability": "public endpoints, callbacks, webhooks, schedules",
+    "source": "none for outside callers; app-internal /api/ia route",
+    "outcome": "preserve",
+    "status": "pending",
+    "next_action": "Verify the AI route through the chat"
+  },
+  {
+    "capability": "secrets",
+    "source": "none requested by source configuration",
+    "outcome": "not_applicable",
+    "status": "verified",
+    "next_action": "none"
+  },
+  {
+    "capability": "cutover",
+    "source": "old published URL plan-and-go-girls.lovable.app",
+    "outcome": "user decision",
+    "status": "pending",
+    "next_action": "publish this project when ready"
+  },
+  {
+    "capability": "verification",
+    "source": "archive test suite and requested offer and AI flows",
+    "outcome": "verify",
+    "status": "pending",
+    "next_action": "Run tests and browser checks after import"
+  },
+  {
+    "capability": "AI",
+    "source": "Lovable AI Gateway streamed through /api/ia with local fallback",
+    "outcome": "preserve",
+    "status": "pending",
+    "next_action": "Verify the chat without changing its visual design"
+  }
+]

@@ -1,0 +1,22 @@
+import { createFileRoute, notFound } from "@tanstack/react-router";
+import { PlaceDetail } from "@/components/app/Places";
+import { activities } from "@/lib/data";
+import { pageHead } from "@/lib/seo";
+import { tripSearch } from "@/lib/tripContext";
+
+export const Route = createFileRoute("/actividades/$placeId")({
+  validateSearch: tripSearch,
+  loader: ({ params }) => {
+    const place = activities.find((r) => r.id === params.placeId);
+    if (!place) throw notFound();
+    return place;
+  },
+  head: ({ loaderData }) =>
+    loaderData ? pageHead(loaderData.name, `${loaderData.name} en ${loaderData.city}: horarios, opiniones y precio.`) : pageHead("Actividad", "Actividad no disponible."),
+  component: ActivityPage,
+});
+
+function ActivityPage() {
+  const place = Route.useLoaderData();
+  return <PlaceDetail kind="actividad" place={place} />;
+}

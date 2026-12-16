@@ -10,33 +10,584 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AjustesRouteImport } from './routes/ajustes'
+import { Route as BienvenidaRouteImport } from './routes/bienvenida'
+import { Route as ComienzoRouteImport } from './routes/comienzo'
+import { Route as CompartirRouteImport } from './routes/compartir'
+import { Route as EncuestaRouteImport } from './routes/encuesta'
+import { Route as HotelesRouteImport } from './routes/hoteles'
+import { Route as IaRouteImport } from './routes/ia'
+import { Route as InicioRouteImport } from './routes/inicio'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as MensajesRouteImport } from './routes/mensajes'
+import { Route as OfertasRouteImport } from './routes/ofertas'
+import { Route as PrivacidadRouteImport } from './routes/privacidad'
+import { Route as RecuperarRouteImport } from './routes/recuperar'
+import { Route as RegistroRouteImport } from './routes/registro'
+import { Route as TerminosRouteImport } from './routes/terminos'
+import { Route as TransporteRouteImport } from './routes/transporte'
+import { Route as VuelosRouteImport } from './routes/vuelos'
+import { Route as ActividadesIndexRouteImport } from './routes/actividades.index'
+import { Route as ActividadesPlaceIdRouteImport } from './routes/actividades.$placeId'
+import { Route as ApiIaRouteImport } from './routes/api/ia'
+import { Route as DestinosDestIdRouteImport } from './routes/destinos.$destId'
+import { Route as ExtraCochesRouteImport } from './routes/extra.coches'
+import { Route as ExtraCuriosidadesRouteImport } from './routes/extra.curiosidades'
+import { Route as ExtraGrupoRouteImport } from './routes/extra.grupo'
+import { Route as ExtraIdiomasRouteImport } from './routes/extra.idiomas'
+import { Route as ExtraMonedaRouteImport } from './routes/extra.moneda'
+import { Route as ExtraTransporteRouteImport } from './routes/extra.transporte'
+import { Route as MensajesTripIdRouteImport } from './routes/mensajes_.$tripId'
+import { Route as MisViajesIndexRouteImport } from './routes/mis-viajes.index'
+import { Route as MisViajesTripIdRouteImport } from './routes/mis-viajes.$tripId'
+import { Route as MisViajesNuevoRouteImport } from './routes/mis-viajes.nuevo'
+import { Route as OfertasOfferIdRouteImport } from './routes/ofertas_.$offerId'
+import { Route as PerfilIndexRouteImport } from './routes/perfil.index'
+import { Route as PerfilEditarRouteImport } from './routes/perfil.editar'
+import { Route as RestaurantesIndexRouteImport } from './routes/restaurantes.index'
+import { Route as RestaurantesPlaceIdRouteImport } from './routes/restaurantes.$placeId'
+import { Route as ExtraAmigosIndexRouteImport } from './routes/extra.amigos.index'
+import { Route as ExtraAmigosFriendIdRouteImport } from './routes/extra.amigos.$friendId'
+import { Route as ExtraGrupoGroupIdRouteImport } from './routes/extra.grupo_.$groupId'
+import { Route as ExtraGrupoEncuestaRouteImport } from './routes/extra.grupo_.encuesta'
+import { Route as MisViajesTripIdPrepararRouteImport } from './routes/mis-viajes.$tripId_.preparar'
+import { Route as MisViajesTripIdVotacionesRouteImport } from './routes/mis-viajes.$tripId_.votaciones'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AjustesRoute = AjustesRouteImport.update({
+  id: '/ajustes',
+  path: '/ajustes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BienvenidaRoute = BienvenidaRouteImport.update({
+  id: '/bienvenida',
+  path: '/bienvenida',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ComienzoRoute = ComienzoRouteImport.update({
+  id: '/comienzo',
+  path: '/comienzo',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CompartirRoute = CompartirRouteImport.update({
+  id: '/compartir',
+  path: '/compartir',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EncuestaRoute = EncuestaRouteImport.update({
+  id: '/encuesta',
+  path: '/encuesta',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HotelesRoute = HotelesRouteImport.update({
+  id: '/hoteles',
+  path: '/hoteles',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IaRoute = IaRouteImport.update({
+  id: '/ia',
+  path: '/ia',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InicioRoute = InicioRouteImport.update({
+  id: '/inicio',
+  path: '/inicio',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MensajesRoute = MensajesRouteImport.update({
+  id: '/mensajes',
+  path: '/mensajes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OfertasRoute = OfertasRouteImport.update({
+  id: '/ofertas',
+  path: '/ofertas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacidadRoute = PrivacidadRouteImport.update({
+  id: '/privacidad',
+  path: '/privacidad',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RecuperarRoute = RecuperarRouteImport.update({
+  id: '/recuperar',
+  path: '/recuperar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RegistroRoute = RegistroRouteImport.update({
+  id: '/registro',
+  path: '/registro',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TerminosRoute = TerminosRouteImport.update({
+  id: '/terminos',
+  path: '/terminos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TransporteRoute = TransporteRouteImport.update({
+  id: '/transporte',
+  path: '/transporte',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VuelosRoute = VuelosRouteImport.update({
+  id: '/vuelos',
+  path: '/vuelos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ActividadesIndexRoute = ActividadesIndexRouteImport.update({
+  id: '/actividades/',
+  path: '/actividades/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ActividadesPlaceIdRoute = ActividadesPlaceIdRouteImport.update({
+  id: '/actividades/$placeId',
+  path: '/actividades/$placeId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiIaRoute = ApiIaRouteImport.update({
+  id: '/api/ia',
+  path: '/api/ia',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DestinosDestIdRoute = DestinosDestIdRouteImport.update({
+  id: '/destinos/$destId',
+  path: '/destinos/$destId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExtraCochesRoute = ExtraCochesRouteImport.update({
+  id: '/extra/coches',
+  path: '/extra/coches',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExtraCuriosidadesRoute = ExtraCuriosidadesRouteImport.update({
+  id: '/extra/curiosidades',
+  path: '/extra/curiosidades',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExtraGrupoRoute = ExtraGrupoRouteImport.update({
+  id: '/extra/grupo',
+  path: '/extra/grupo',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExtraIdiomasRoute = ExtraIdiomasRouteImport.update({
+  id: '/extra/idiomas',
+  path: '/extra/idiomas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExtraMonedaRoute = ExtraMonedaRouteImport.update({
+  id: '/extra/moneda',
+  path: '/extra/moneda',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExtraTransporteRoute = ExtraTransporteRouteImport.update({
+  id: '/extra/transporte',
+  path: '/extra/transporte',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MensajesTripIdRoute = MensajesTripIdRouteImport.update({
+  id: '/mensajes_/$tripId',
+  path: '/mensajes/$tripId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MisViajesIndexRoute = MisViajesIndexRouteImport.update({
+  id: '/mis-viajes/',
+  path: '/mis-viajes/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MisViajesTripIdRoute = MisViajesTripIdRouteImport.update({
+  id: '/mis-viajes/$tripId',
+  path: '/mis-viajes/$tripId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MisViajesNuevoRoute = MisViajesNuevoRouteImport.update({
+  id: '/mis-viajes/nuevo',
+  path: '/mis-viajes/nuevo',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OfertasOfferIdRoute = OfertasOfferIdRouteImport.update({
+  id: '/ofertas_/$offerId',
+  path: '/ofertas/$offerId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PerfilIndexRoute = PerfilIndexRouteImport.update({
+  id: '/perfil/',
+  path: '/perfil/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PerfilEditarRoute = PerfilEditarRouteImport.update({
+  id: '/perfil/editar',
+  path: '/perfil/editar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RestaurantesIndexRoute = RestaurantesIndexRouteImport.update({
+  id: '/restaurantes/',
+  path: '/restaurantes/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RestaurantesPlaceIdRoute = RestaurantesPlaceIdRouteImport.update({
+  id: '/restaurantes/$placeId',
+  path: '/restaurantes/$placeId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExtraAmigosIndexRoute = ExtraAmigosIndexRouteImport.update({
+  id: '/extra/amigos/',
+  path: '/extra/amigos/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExtraAmigosFriendIdRoute = ExtraAmigosFriendIdRouteImport.update({
+  id: '/extra/amigos/$friendId',
+  path: '/extra/amigos/$friendId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExtraGrupoGroupIdRoute = ExtraGrupoGroupIdRouteImport.update({
+  id: '/extra/grupo_/$groupId',
+  path: '/extra/grupo/$groupId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExtraGrupoEncuestaRoute = ExtraGrupoEncuestaRouteImport.update({
+  id: '/extra/grupo_/encuesta',
+  path: '/extra/grupo/encuesta',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MisViajesTripIdPrepararRoute = MisViajesTripIdPrepararRouteImport.update({
+  id: '/mis-viajes/$tripId_/preparar',
+  path: '/mis-viajes/$tripId/preparar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MisViajesTripIdVotacionesRoute =
+  MisViajesTripIdVotacionesRouteImport.update({
+    id: '/mis-viajes/$tripId_/votaciones',
+    path: '/mis-viajes/$tripId/votaciones',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/ajustes': typeof AjustesRoute
+  '/bienvenida': typeof BienvenidaRoute
+  '/comienzo': typeof ComienzoRoute
+  '/compartir': typeof CompartirRoute
+  '/encuesta': typeof EncuestaRoute
+  '/hoteles': typeof HotelesRoute
+  '/ia': typeof IaRoute
+  '/inicio': typeof InicioRoute
+  '/login': typeof LoginRoute
+  '/mensajes': typeof MensajesRoute
+  '/ofertas': typeof OfertasRoute
+  '/privacidad': typeof PrivacidadRoute
+  '/recuperar': typeof RecuperarRoute
+  '/registro': typeof RegistroRoute
+  '/terminos': typeof TerminosRoute
+  '/transporte': typeof TransporteRoute
+  '/vuelos': typeof VuelosRoute
+  '/actividades/$placeId': typeof ActividadesPlaceIdRoute
+  '/api/ia': typeof ApiIaRoute
+  '/destinos/$destId': typeof DestinosDestIdRoute
+  '/extra/coches': typeof ExtraCochesRoute
+  '/extra/curiosidades': typeof ExtraCuriosidadesRoute
+  '/extra/grupo': typeof ExtraGrupoRoute
+  '/extra/idiomas': typeof ExtraIdiomasRoute
+  '/extra/moneda': typeof ExtraMonedaRoute
+  '/extra/transporte': typeof ExtraTransporteRoute
+  '/mensajes/$tripId': typeof MensajesTripIdRoute
+  '/mis-viajes/$tripId': typeof MisViajesTripIdRoute
+  '/mis-viajes/nuevo': typeof MisViajesNuevoRoute
+  '/ofertas/$offerId': typeof OfertasOfferIdRoute
+  '/perfil/editar': typeof PerfilEditarRoute
+  '/restaurantes/$placeId': typeof RestaurantesPlaceIdRoute
+  '/actividades/': typeof ActividadesIndexRoute
+  '/mis-viajes/': typeof MisViajesIndexRoute
+  '/perfil/': typeof PerfilIndexRoute
+  '/restaurantes/': typeof RestaurantesIndexRoute
+  '/extra/amigos/$friendId': typeof ExtraAmigosFriendIdRoute
+  '/extra/grupo/$groupId': typeof ExtraGrupoGroupIdRoute
+  '/extra/grupo/encuesta': typeof ExtraGrupoEncuestaRoute
+  '/mis-viajes/$tripId/preparar': typeof MisViajesTripIdPrepararRoute
+  '/mis-viajes/$tripId/votaciones': typeof MisViajesTripIdVotacionesRoute
+  '/extra/amigos/': typeof ExtraAmigosIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/ajustes': typeof AjustesRoute
+  '/bienvenida': typeof BienvenidaRoute
+  '/comienzo': typeof ComienzoRoute
+  '/compartir': typeof CompartirRoute
+  '/encuesta': typeof EncuestaRoute
+  '/hoteles': typeof HotelesRoute
+  '/ia': typeof IaRoute
+  '/inicio': typeof InicioRoute
+  '/login': typeof LoginRoute
+  '/mensajes': typeof MensajesRoute
+  '/ofertas': typeof OfertasRoute
+  '/privacidad': typeof PrivacidadRoute
+  '/recuperar': typeof RecuperarRoute
+  '/registro': typeof RegistroRoute
+  '/terminos': typeof TerminosRoute
+  '/transporte': typeof TransporteRoute
+  '/vuelos': typeof VuelosRoute
+  '/actividades/$placeId': typeof ActividadesPlaceIdRoute
+  '/api/ia': typeof ApiIaRoute
+  '/destinos/$destId': typeof DestinosDestIdRoute
+  '/extra/coches': typeof ExtraCochesRoute
+  '/extra/curiosidades': typeof ExtraCuriosidadesRoute
+  '/extra/grupo': typeof ExtraGrupoRoute
+  '/extra/idiomas': typeof ExtraIdiomasRoute
+  '/extra/moneda': typeof ExtraMonedaRoute
+  '/extra/transporte': typeof ExtraTransporteRoute
+  '/mensajes/$tripId': typeof MensajesTripIdRoute
+  '/mis-viajes/$tripId': typeof MisViajesTripIdRoute
+  '/mis-viajes/nuevo': typeof MisViajesNuevoRoute
+  '/ofertas/$offerId': typeof OfertasOfferIdRoute
+  '/perfil/editar': typeof PerfilEditarRoute
+  '/restaurantes/$placeId': typeof RestaurantesPlaceIdRoute
+  '/actividades': typeof ActividadesIndexRoute
+  '/mis-viajes': typeof MisViajesIndexRoute
+  '/perfil': typeof PerfilIndexRoute
+  '/restaurantes': typeof RestaurantesIndexRoute
+  '/extra/amigos/$friendId': typeof ExtraAmigosFriendIdRoute
+  '/extra/grupo/$groupId': typeof ExtraGrupoGroupIdRoute
+  '/extra/grupo/encuesta': typeof ExtraGrupoEncuestaRoute
+  '/mis-viajes/$tripId/preparar': typeof MisViajesTripIdPrepararRoute
+  '/mis-viajes/$tripId/votaciones': typeof MisViajesTripIdVotacionesRoute
+  '/extra/amigos': typeof ExtraAmigosIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/ajustes': typeof AjustesRoute
+  '/bienvenida': typeof BienvenidaRoute
+  '/comienzo': typeof ComienzoRoute
+  '/compartir': typeof CompartirRoute
+  '/encuesta': typeof EncuestaRoute
+  '/hoteles': typeof HotelesRoute
+  '/ia': typeof IaRoute
+  '/inicio': typeof InicioRoute
+  '/login': typeof LoginRoute
+  '/mensajes': typeof MensajesRoute
+  '/ofertas': typeof OfertasRoute
+  '/privacidad': typeof PrivacidadRoute
+  '/recuperar': typeof RecuperarRoute
+  '/registro': typeof RegistroRoute
+  '/terminos': typeof TerminosRoute
+  '/transporte': typeof TransporteRoute
+  '/vuelos': typeof VuelosRoute
+  '/actividades/$placeId': typeof ActividadesPlaceIdRoute
+  '/api/ia': typeof ApiIaRoute
+  '/destinos/$destId': typeof DestinosDestIdRoute
+  '/extra/coches': typeof ExtraCochesRoute
+  '/extra/curiosidades': typeof ExtraCuriosidadesRoute
+  '/extra/grupo': typeof ExtraGrupoRoute
+  '/extra/idiomas': typeof ExtraIdiomasRoute
+  '/extra/moneda': typeof ExtraMonedaRoute
+  '/extra/transporte': typeof ExtraTransporteRoute
+  '/mensajes_/$tripId': typeof MensajesTripIdRoute
+  '/mis-viajes/$tripId': typeof MisViajesTripIdRoute
+  '/mis-viajes/nuevo': typeof MisViajesNuevoRoute
+  '/ofertas_/$offerId': typeof OfertasOfferIdRoute
+  '/perfil/editar': typeof PerfilEditarRoute
+  '/restaurantes/$placeId': typeof RestaurantesPlaceIdRoute
+  '/actividades/': typeof ActividadesIndexRoute
+  '/mis-viajes/': typeof MisViajesIndexRoute
+  '/perfil/': typeof PerfilIndexRoute
+  '/restaurantes/': typeof RestaurantesIndexRoute
+  '/extra/amigos/$friendId': typeof ExtraAmigosFriendIdRoute
+  '/extra/grupo_/$groupId': typeof ExtraGrupoGroupIdRoute
+  '/extra/grupo_/encuesta': typeof ExtraGrupoEncuestaRoute
+  '/mis-viajes/$tripId_/preparar': typeof MisViajesTripIdPrepararRoute
+  '/mis-viajes/$tripId_/votaciones': typeof MisViajesTripIdVotacionesRoute
+  '/extra/amigos/': typeof ExtraAmigosIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/ajustes'
+    | '/bienvenida'
+    | '/comienzo'
+    | '/compartir'
+    | '/encuesta'
+    | '/hoteles'
+    | '/ia'
+    | '/inicio'
+    | '/login'
+    | '/mensajes'
+    | '/ofertas'
+    | '/privacidad'
+    | '/recuperar'
+    | '/registro'
+    | '/terminos'
+    | '/transporte'
+    | '/vuelos'
+    | '/actividades/$placeId'
+    | '/api/ia'
+    | '/destinos/$destId'
+    | '/extra/coches'
+    | '/extra/curiosidades'
+    | '/extra/grupo'
+    | '/extra/idiomas'
+    | '/extra/moneda'
+    | '/extra/transporte'
+    | '/mensajes/$tripId'
+    | '/mis-viajes/$tripId'
+    | '/mis-viajes/nuevo'
+    | '/ofertas/$offerId'
+    | '/perfil/editar'
+    | '/restaurantes/$placeId'
+    | '/actividades/'
+    | '/mis-viajes/'
+    | '/perfil/'
+    | '/restaurantes/'
+    | '/extra/amigos/$friendId'
+    | '/extra/grupo/$groupId'
+    | '/extra/grupo/encuesta'
+    | '/mis-viajes/$tripId/preparar'
+    | '/mis-viajes/$tripId/votaciones'
+    | '/extra/amigos/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/ajustes'
+    | '/bienvenida'
+    | '/comienzo'
+    | '/compartir'
+    | '/encuesta'
+    | '/hoteles'
+    | '/ia'
+    | '/inicio'
+    | '/login'
+    | '/mensajes'
+    | '/ofertas'
+    | '/privacidad'
+    | '/recuperar'
+    | '/registro'
+    | '/terminos'
+    | '/transporte'
+    | '/vuelos'
+    | '/actividades/$placeId'
+    | '/api/ia'
+    | '/destinos/$destId'
+    | '/extra/coches'
+    | '/extra/curiosidades'
+    | '/extra/grupo'
+    | '/extra/idiomas'
+    | '/extra/moneda'
+    | '/extra/transporte'
+    | '/mensajes/$tripId'
+    | '/mis-viajes/$tripId'
+    | '/mis-viajes/nuevo'
+    | '/ofertas/$offerId'
+    | '/perfil/editar'
+    | '/restaurantes/$placeId'
+    | '/actividades'
+    | '/mis-viajes'
+    | '/perfil'
+    | '/restaurantes'
+    | '/extra/amigos/$friendId'
+    | '/extra/grupo/$groupId'
+    | '/extra/grupo/encuesta'
+    | '/mis-viajes/$tripId/preparar'
+    | '/mis-viajes/$tripId/votaciones'
+    | '/extra/amigos'
+  id:
+    | '__root__'
+    | '/'
+    | '/ajustes'
+    | '/bienvenida'
+    | '/comienzo'
+    | '/compartir'
+    | '/encuesta'
+    | '/hoteles'
+    | '/ia'
+    | '/inicio'
+    | '/login'
+    | '/mensajes'
+    | '/ofertas'
+    | '/privacidad'
+    | '/recuperar'
+    | '/registro'
+    | '/terminos'
+    | '/transporte'
+    | '/vuelos'
+    | '/actividades/$placeId'
+    | '/api/ia'
+    | '/destinos/$destId'
+    | '/extra/coches'
+    | '/extra/curiosidades'
+    | '/extra/grupo'
+    | '/extra/idiomas'
+    | '/extra/moneda'
+    | '/extra/transporte'
+    | '/mensajes_/$tripId'
+    | '/mis-viajes/$tripId'
+    | '/mis-viajes/nuevo'
+    | '/ofertas_/$offerId'
+    | '/perfil/editar'
+    | '/restaurantes/$placeId'
+    | '/actividades/'
+    | '/mis-viajes/'
+    | '/perfil/'
+    | '/restaurantes/'
+    | '/extra/amigos/$friendId'
+    | '/extra/grupo_/$groupId'
+    | '/extra/grupo_/encuesta'
+    | '/mis-viajes/$tripId_/preparar'
+    | '/mis-viajes/$tripId_/votaciones'
+    | '/extra/amigos/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AjustesRoute: typeof AjustesRoute
+  BienvenidaRoute: typeof BienvenidaRoute
+  ComienzoRoute: typeof ComienzoRoute
+  CompartirRoute: typeof CompartirRoute
+  EncuestaRoute: typeof EncuestaRoute
+  HotelesRoute: typeof HotelesRoute
+  IaRoute: typeof IaRoute
+  InicioRoute: typeof InicioRoute
+  LoginRoute: typeof LoginRoute
+  MensajesRoute: typeof MensajesRoute
+  OfertasRoute: typeof OfertasRoute
+  PrivacidadRoute: typeof PrivacidadRoute
+  RecuperarRoute: typeof RecuperarRoute
+  RegistroRoute: typeof RegistroRoute
+  TerminosRoute: typeof TerminosRoute
+  TransporteRoute: typeof TransporteRoute
+  VuelosRoute: typeof VuelosRoute
+  ActividadesPlaceIdRoute: typeof ActividadesPlaceIdRoute
+  ApiIaRoute: typeof ApiIaRoute
+  DestinosDestIdRoute: typeof DestinosDestIdRoute
+  ExtraCochesRoute: typeof ExtraCochesRoute
+  ExtraCuriosidadesRoute: typeof ExtraCuriosidadesRoute
+  ExtraGrupoRoute: typeof ExtraGrupoRoute
+  ExtraIdiomasRoute: typeof ExtraIdiomasRoute
+  ExtraMonedaRoute: typeof ExtraMonedaRoute
+  ExtraTransporteRoute: typeof ExtraTransporteRoute
+  MensajesTripIdRoute: typeof MensajesTripIdRoute
+  MisViajesTripIdRoute: typeof MisViajesTripIdRoute
+  MisViajesNuevoRoute: typeof MisViajesNuevoRoute
+  OfertasOfferIdRoute: typeof OfertasOfferIdRoute
+  PerfilEditarRoute: typeof PerfilEditarRoute
+  RestaurantesPlaceIdRoute: typeof RestaurantesPlaceIdRoute
+  ActividadesIndexRoute: typeof ActividadesIndexRoute
+  MisViajesIndexRoute: typeof MisViajesIndexRoute
+  PerfilIndexRoute: typeof PerfilIndexRoute
+  RestaurantesIndexRoute: typeof RestaurantesIndexRoute
+  ExtraAmigosFriendIdRoute: typeof ExtraAmigosFriendIdRoute
+  ExtraGrupoGroupIdRoute: typeof ExtraGrupoGroupIdRoute
+  ExtraGrupoEncuestaRoute: typeof ExtraGrupoEncuestaRoute
+  MisViajesTripIdPrepararRoute: typeof MisViajesTripIdPrepararRoute
+  MisViajesTripIdVotacionesRoute: typeof MisViajesTripIdVotacionesRoute
+  ExtraAmigosIndexRoute: typeof ExtraAmigosIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +599,347 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ajustes': {
+      id: '/ajustes'
+      path: '/ajustes'
+      fullPath: '/ajustes'
+      preLoaderRoute: typeof AjustesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/bienvenida': {
+      id: '/bienvenida'
+      path: '/bienvenida'
+      fullPath: '/bienvenida'
+      preLoaderRoute: typeof BienvenidaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/comienzo': {
+      id: '/comienzo'
+      path: '/comienzo'
+      fullPath: '/comienzo'
+      preLoaderRoute: typeof ComienzoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/compartir': {
+      id: '/compartir'
+      path: '/compartir'
+      fullPath: '/compartir'
+      preLoaderRoute: typeof CompartirRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/encuesta': {
+      id: '/encuesta'
+      path: '/encuesta'
+      fullPath: '/encuesta'
+      preLoaderRoute: typeof EncuestaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hoteles': {
+      id: '/hoteles'
+      path: '/hoteles'
+      fullPath: '/hoteles'
+      preLoaderRoute: typeof HotelesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ia': {
+      id: '/ia'
+      path: '/ia'
+      fullPath: '/ia'
+      preLoaderRoute: typeof IaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/inicio': {
+      id: '/inicio'
+      path: '/inicio'
+      fullPath: '/inicio'
+      preLoaderRoute: typeof InicioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mensajes': {
+      id: '/mensajes'
+      path: '/mensajes'
+      fullPath: '/mensajes'
+      preLoaderRoute: typeof MensajesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ofertas': {
+      id: '/ofertas'
+      path: '/ofertas'
+      fullPath: '/ofertas'
+      preLoaderRoute: typeof OfertasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacidad': {
+      id: '/privacidad'
+      path: '/privacidad'
+      fullPath: '/privacidad'
+      preLoaderRoute: typeof PrivacidadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/recuperar': {
+      id: '/recuperar'
+      path: '/recuperar'
+      fullPath: '/recuperar'
+      preLoaderRoute: typeof RecuperarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/registro': {
+      id: '/registro'
+      path: '/registro'
+      fullPath: '/registro'
+      preLoaderRoute: typeof RegistroRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terminos': {
+      id: '/terminos'
+      path: '/terminos'
+      fullPath: '/terminos'
+      preLoaderRoute: typeof TerminosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/transporte': {
+      id: '/transporte'
+      path: '/transporte'
+      fullPath: '/transporte'
+      preLoaderRoute: typeof TransporteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/vuelos': {
+      id: '/vuelos'
+      path: '/vuelos'
+      fullPath: '/vuelos'
+      preLoaderRoute: typeof VuelosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/actividades/': {
+      id: '/actividades/'
+      path: '/actividades'
+      fullPath: '/actividades/'
+      preLoaderRoute: typeof ActividadesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/actividades/$placeId': {
+      id: '/actividades/$placeId'
+      path: '/actividades/$placeId'
+      fullPath: '/actividades/$placeId'
+      preLoaderRoute: typeof ActividadesPlaceIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/ia': {
+      id: '/api/ia'
+      path: '/api/ia'
+      fullPath: '/api/ia'
+      preLoaderRoute: typeof ApiIaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/destinos/$destId': {
+      id: '/destinos/$destId'
+      path: '/destinos/$destId'
+      fullPath: '/destinos/$destId'
+      preLoaderRoute: typeof DestinosDestIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/extra/coches': {
+      id: '/extra/coches'
+      path: '/extra/coches'
+      fullPath: '/extra/coches'
+      preLoaderRoute: typeof ExtraCochesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/extra/curiosidades': {
+      id: '/extra/curiosidades'
+      path: '/extra/curiosidades'
+      fullPath: '/extra/curiosidades'
+      preLoaderRoute: typeof ExtraCuriosidadesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/extra/grupo': {
+      id: '/extra/grupo'
+      path: '/extra/grupo'
+      fullPath: '/extra/grupo'
+      preLoaderRoute: typeof ExtraGrupoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/extra/idiomas': {
+      id: '/extra/idiomas'
+      path: '/extra/idiomas'
+      fullPath: '/extra/idiomas'
+      preLoaderRoute: typeof ExtraIdiomasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/extra/moneda': {
+      id: '/extra/moneda'
+      path: '/extra/moneda'
+      fullPath: '/extra/moneda'
+      preLoaderRoute: typeof ExtraMonedaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/extra/transporte': {
+      id: '/extra/transporte'
+      path: '/extra/transporte'
+      fullPath: '/extra/transporte'
+      preLoaderRoute: typeof ExtraTransporteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mensajes_/$tripId': {
+      id: '/mensajes_/$tripId'
+      path: '/mensajes/$tripId'
+      fullPath: '/mensajes/$tripId'
+      preLoaderRoute: typeof MensajesTripIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mis-viajes/': {
+      id: '/mis-viajes/'
+      path: '/mis-viajes'
+      fullPath: '/mis-viajes/'
+      preLoaderRoute: typeof MisViajesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mis-viajes/$tripId': {
+      id: '/mis-viajes/$tripId'
+      path: '/mis-viajes/$tripId'
+      fullPath: '/mis-viajes/$tripId'
+      preLoaderRoute: typeof MisViajesTripIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mis-viajes/nuevo': {
+      id: '/mis-viajes/nuevo'
+      path: '/mis-viajes/nuevo'
+      fullPath: '/mis-viajes/nuevo'
+      preLoaderRoute: typeof MisViajesNuevoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ofertas_/$offerId': {
+      id: '/ofertas_/$offerId'
+      path: '/ofertas/$offerId'
+      fullPath: '/ofertas/$offerId'
+      preLoaderRoute: typeof OfertasOfferIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/perfil/': {
+      id: '/perfil/'
+      path: '/perfil'
+      fullPath: '/perfil/'
+      preLoaderRoute: typeof PerfilIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/perfil/editar': {
+      id: '/perfil/editar'
+      path: '/perfil/editar'
+      fullPath: '/perfil/editar'
+      preLoaderRoute: typeof PerfilEditarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/restaurantes/': {
+      id: '/restaurantes/'
+      path: '/restaurantes'
+      fullPath: '/restaurantes/'
+      preLoaderRoute: typeof RestaurantesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/restaurantes/$placeId': {
+      id: '/restaurantes/$placeId'
+      path: '/restaurantes/$placeId'
+      fullPath: '/restaurantes/$placeId'
+      preLoaderRoute: typeof RestaurantesPlaceIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/extra/amigos/': {
+      id: '/extra/amigos/'
+      path: '/extra/amigos'
+      fullPath: '/extra/amigos/'
+      preLoaderRoute: typeof ExtraAmigosIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/extra/amigos/$friendId': {
+      id: '/extra/amigos/$friendId'
+      path: '/extra/amigos/$friendId'
+      fullPath: '/extra/amigos/$friendId'
+      preLoaderRoute: typeof ExtraAmigosFriendIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/extra/grupo_/$groupId': {
+      id: '/extra/grupo_/$groupId'
+      path: '/extra/grupo/$groupId'
+      fullPath: '/extra/grupo/$groupId'
+      preLoaderRoute: typeof ExtraGrupoGroupIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/extra/grupo_/encuesta': {
+      id: '/extra/grupo_/encuesta'
+      path: '/extra/grupo/encuesta'
+      fullPath: '/extra/grupo/encuesta'
+      preLoaderRoute: typeof ExtraGrupoEncuestaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mis-viajes/$tripId_/preparar': {
+      id: '/mis-viajes/$tripId_/preparar'
+      path: '/mis-viajes/$tripId/preparar'
+      fullPath: '/mis-viajes/$tripId/preparar'
+      preLoaderRoute: typeof MisViajesTripIdPrepararRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mis-viajes/$tripId_/votaciones': {
+      id: '/mis-viajes/$tripId_/votaciones'
+      path: '/mis-viajes/$tripId/votaciones'
+      fullPath: '/mis-viajes/$tripId/votaciones'
+      preLoaderRoute: typeof MisViajesTripIdVotacionesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AjustesRoute: AjustesRoute,
+  BienvenidaRoute: BienvenidaRoute,
+  ComienzoRoute: ComienzoRoute,
+  CompartirRoute: CompartirRoute,
+  EncuestaRoute: EncuestaRoute,
+  HotelesRoute: HotelesRoute,
+  IaRoute: IaRoute,
+  InicioRoute: InicioRoute,
+  LoginRoute: LoginRoute,
+  MensajesRoute: MensajesRoute,
+  OfertasRoute: OfertasRoute,
+  PrivacidadRoute: PrivacidadRoute,
+  RecuperarRoute: RecuperarRoute,
+  RegistroRoute: RegistroRoute,
+  TerminosRoute: TerminosRoute,
+  TransporteRoute: TransporteRoute,
+  VuelosRoute: VuelosRoute,
+  ActividadesPlaceIdRoute: ActividadesPlaceIdRoute,
+  ApiIaRoute: ApiIaRoute,
+  DestinosDestIdRoute: DestinosDestIdRoute,
+  ExtraCochesRoute: ExtraCochesRoute,
+  ExtraCuriosidadesRoute: ExtraCuriosidadesRoute,
+  ExtraGrupoRoute: ExtraGrupoRoute,
+  ExtraIdiomasRoute: ExtraIdiomasRoute,
+  ExtraMonedaRoute: ExtraMonedaRoute,
+  ExtraTransporteRoute: ExtraTransporteRoute,
+  MensajesTripIdRoute: MensajesTripIdRoute,
+  MisViajesTripIdRoute: MisViajesTripIdRoute,
+  MisViajesNuevoRoute: MisViajesNuevoRoute,
+  OfertasOfferIdRoute: OfertasOfferIdRoute,
+  PerfilEditarRoute: PerfilEditarRoute,
+  RestaurantesPlaceIdRoute: RestaurantesPlaceIdRoute,
+  ActividadesIndexRoute: ActividadesIndexRoute,
+  MisViajesIndexRoute: MisViajesIndexRoute,
+  PerfilIndexRoute: PerfilIndexRoute,
+  RestaurantesIndexRoute: RestaurantesIndexRoute,
+  ExtraAmigosFriendIdRoute: ExtraAmigosFriendIdRoute,
+  ExtraGrupoGroupIdRoute: ExtraGrupoGroupIdRoute,
+  ExtraGrupoEncuestaRoute: ExtraGrupoEncuestaRoute,
+  MisViajesTripIdPrepararRoute: MisViajesTripIdPrepararRoute,
+  MisViajesTripIdVotacionesRoute: MisViajesTripIdVotacionesRoute,
+  ExtraAmigosIndexRoute: ExtraAmigosIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

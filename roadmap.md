@@ -1,0 +1,158 @@
+# Plan & Go — roadmap
+
+- [x] Sistema de diseño (colores, tipografía Quicksand) a partir del Figma
+- [x] Acceso: portada, inicio de sesión, registro
+- [x] Bienvenida (4 pasos), encuesta (3 pasos), pantalla "Todo listo"
+- [x] Inicio + Vuelos, Ofertas, Hoteles, Restaurantes, Actividades
+- [x] Mis viajes: próximos/pasados, detalle, añadir viaje, lista para preparar
+- [x] Extra: transporte, coches, viaje en grupo, idiomas, buscar amig@ + chat
+- [x] Chat con IA (respuestas de ejemplo)
+- [x] Perfil y editar perfil
+- [x] Usar logo e ilustraciones originales de Laura
+- [x] Seguir el Figma al detalle: paleta exacta (primario, secundarios, neutros), Quicksand con sus tamaños e iconos Material
+- [x] Fondo de toda la app en el crema del fondo del logotipo
+- [x] Muchos filtros en Restaurantes, Hoteles, Actividades y Buscar amig@
+- [x] Viaje en grupo: encuesta para todos los integrantes e itinerario común
+- [x] La portada pasa sola al inicio (sin tener que pulsar el logo)
+- [x] Quitar el botón "Extra" de la pantalla de Inicio (ya está en el menú de abajo)
+- [x] En Inicio, el avión de Mis viajes no debe salir marcado
+- [x] Mostrar toda la app dentro de un marco de iPhone 17 con scroll propio
+- [x] README como el original pero con el texto de Laura
+- [x] Guía de transporte público con mapa por ciudad (sin botón añadir; apartado del viaje)
+- [x] Coches: muchos coches distintos, cada uno con su foto, y filtros
+- [x] Menú: iconos más grandes; quitar Extra; botón central "Crear" (crear viaje)
+- [x] Inicio: flecha de "Tu próximo viaje" centrada; filtro de calendario (fechas, flexible, fin de semana); sin ofertas flash; recomendaciones en vertical; categorías Transporte/Hoteles/Restaurantes/Actividades/Coches/Grupo/Ofertas (sin Vuelos)
+- [x] Transporte: avión, tren, bus y barco
+- [x] IA crea el itinerario del viaje
+- [x] Usuario nuevo sin viajes
+- [x] Detalle del viaje: reservar transporte, hotel, actividades, restaurantes, coche; IA itinerario; viaje en grupo y buscar amig@; guías idiomas y transporte; barra de progreso; "organización completada"; borrar viaje
+- [x] Al añadir desde un viaje: ya filtrado por ciudad y fechas; desde Inicio: elegir en qué viaje guardar
+- [x] Crear viaje: intereses en opciones fijas que filtran actividades
+- [x] Actividades: ofertas de actividades
+- [x] Inicio: solo 6 iconos (Transporte, Hoteles, Restaurantes, Actividades, Viajes en grupo, Ofertas); foto de perfil arriba en vez del avión
+- [x] Menú: Inicio, Mis viajes, Crear, IA, Mensajes (perfil arriba en Inicio); pantalla Mensajes con lista de chats
+- [x] Opciones de reserva del viaje con iconos naranjas (coches, guía de transporte e idiomas solo ahí)
+- [x] Filtros de alérgenos en restaurantes
+- [x] La encuesta solo tras registrarse (no al iniciar sesión)
+- [x] "Rehacer el cuestionario" vuelve al perfil
+- [x] Chat con amigos: mis mensajes a la derecha
+- [x] Estado próximo/pasado por fechas; evitar duplicados; validaciones
+- [x] Crear viaje por pasos (destino, quién viaja, presupuesto, intereses, resumen)
+- [x] Detalle: quitar elementos, editar itinerario, cuenta atrás, compartir
+- [x] Destino: página de detalle desde recomendaciones
+- [x] IA real con Lovable AI (itinerario por días y recomendaciones); si falla, responde la IA de ejemplo
+- [x] Importar el proyecto a este proyecto de Lovable (logo e ilustraciones incluidos)
+- [x] Presupuesto del viaje: precio orientativo en lo guardado y total gastado frente a "Mi presupuesto"
+- [x] Lista de equipaje adaptada al destino, la época y las personas
+- [x] Al recargar una pantalla abierta desde un viaje, se rellena con ese viaje (no con datos de ejemplo)
+- [ ] Skeletons de carga en todas las pantallas (los datos son locales y cargan al instante; pendiente de decidir si hacen falta)
+- [ ] Repaso manual de contraste y foco visible en todas las pantallas
+- [x] Iconos de categorías de Inicio en azul oscuro como antes, con fondo azul muy claro
+- [x] Transporte: packs de ida y vuelta con las fechas marcadas
+- [x] Crear viaje: muchas más opciones de intereses
+- [x] Encuesta: emojis revisados y todas las preguntas de opción múltiple
+- [x] Dentro de un viaje, actividades y restaurantes ya filtrados por destino y fechas
+- [x] Cruz para cerrar la pantalla (en vez de la flecha atrás) que vuelve a donde estaba la usuaria
+- [x] Que funcione "¿Olvidaste tu contraseña?"
+- [ ] Cuentas reales (correo de recuperación de contraseña de verdad): requiere activar Lovable Cloud y que la usuaria lo decida
+- [x] Arreglar los chats con personas que no funcionan
+- [x] Una cuenta recién creada (o un primer inicio de sesión) no tiene ningún viaje de ejemplo
+- [x] Arreglar "Buscar amigo" (pantalla de buscar amig@)
+- [x] README en castellano y con tono más juvenil
+
+## Plan de 11 fases (sin cambiar la estética de nada)
+- [x] Fase 1: recomendaciones personalizadas, búsqueda con recientes y hoteles, estado vacío con IA (onboarding y sección Extras se dejan como están: sin cambios de estética)
+- [x] Fase 2: fechas en paso propio, roles, viajes en curso, pasos de organización, deshacer borrado, editar y duplicar viaje, documentos
+- [ ] Fase 2 (pendiente): invitar por enlace (necesita cuentas reales); pestañas en el detalle del viaje (cambiaría la estética)
+- [x] Fase 3 (parte): comparador de transporte (duración, precio, CO₂ aproximado)
+- [x] Fase 3: condiciones del alquiler del coche (orientativas) y cómo llegar del aeropuerto al centro en la guía
+- [ ] Fase 4: IA con contexto de lo guardado, propuestas Aplicar/Descartar, plan B, streaming
+- [x] Fase 5 (parte): aviso de planes a la misma hora, presupuesto por apartado y por persona, recordatorios
+- [x] Fase 5: clima medio histórico del destino para las fechas del viaje, con ropa recomendada y fuente
+- [x] Fase 6 (parte): favoritos (corazón en restaurantes, actividades y destinos; pestaña Favoritos en Mis viajes)
+- [x] Fase 6 (parte): notas del viaje
+- [ ] Fase 6 (pendiente): reseñas propias, página de destino ampliada
+- [x] Fase 7 (parte): gastos compartidos con cuentas del grupo
+- [ ] Fase 7 (pendiente): votaciones, chat de grupo
+- [ ] Fase 8: modo viaje, sin conexión, diario, emergencias
+- [ ] Fase 9: cuentas reales, estadísticas de perfil, ajustes, páginas legales
+- [ ] Fase 10: modo oscuro, accesibilidad, rendimiento
+- Fase 11 (datos en Lovable Cloud, revisión final): descartada por la usuaria, no hacer
+- [x] Al crear un viaje se abre directamente la pantalla del viaje (sin la pantalla "¿Qué quieres reservar?")
+- [x] IA: poder hablar sin ningún viaje elegido (conversación libre)
+- [x] Buscar amig@: los planes sirven para filtrar gente que quiere hacer esos planes, no para añadir al viaje
+- [x] Cambio de contraseña como en la captura de la usuaria
+- [x] Muchas más actividades (42, repartidas por todos los destinos; usan la foto de su ciudad)
+- [x] Una cuenta nueva no tiene amig@s: Mensajes vacío hasta añadir a alguien; botón de añadir amig@ en Buscar amig@ y en el chat
+- [x] Crear viaje: opción "En familia"
+- [x] Favoritos en restaurantes, actividades y destinos, con pestaña Favoritos en Mis viajes
+- [x] Recomendaciones: al añadir o crear viaje, los planes recomendados quedan guardados en el viaje
+- [x] Ofertas de vuelo: al crear el viaje sale ya con el sitio, las fechas y la oferta guardada
+- [x] Arreglar el fallo de compilación (AddedOverlay)
+- [x] Arreglar el logo roto de la pantalla de acceso y comprobarlo tras recargar
+- [x] IA: conservar la conversación de cada viaje al salir y volver; no guardar la conversación «Sin viaje»
+- [x] Encuesta de grupo abierta desde un viaje: usar siempre su destino y su número de días
+- [x] Buscar amig@: añadir más actividades para conocer gente y conectarlas con perfiles compatibles
+- [x] Viaje: mostrar temperatura y clima medio histórico para sus fechas, con fuente y aviso de que no es una previsión
+- [x] Detalle del viaje: colocar el clima después de Documentos y antes de completar, editar, duplicar o borrar
+- [ ] Clima y guía de transporte disponibles para más destinos, no solo Londres
+- [ ] Teléfonos de emergencia del país justo debajo del clima del viaje
+- [ ] Consejos de viaje de la IA según los intereses del cuestionario y creación del viaje desde la propia conversación
+
+## Revisión de flujos (dic 2026)
+- [x] Importar la app a este proyecto (con logo e ilustraciones)
+- [x] Al cerrar una pantalla se vuelve a la anterior sin reabrir pantallas ya cerradas
+- [x] Crear viaje desde una experiencia, destino o viaje organizado: personas, tipo de viaje e intereses ya rellenos
+- [x] Encuesta de un viaje en grupo ya creado: no pregunta destino ni días; desde "Viaje en grupo" se abre la del viaje ya creado
+- [x] Viaje en grupo: lo primero es el botón para copiar el enlace de la organización (solo lectura)
+- [x] Presupuesto: total del viaje con el cálculo (noche × noches, por persona × personas)
+- [x] IA: vuelve a responder la IA real (faltaba enviar el cuestionario), propuestas con Aplicar/Descartar, plan B por día, cambios sobre el itinerario actual, destinos con "crear viaje"
+- [ ] "Faltan más números / el círculo": pendiente de que la usuaria diga a qué pantalla se refiere
+- [ ] Cuentas reales (registro, login, recuperar contraseña): pendiente de que la usuaria lo decida
+- [ ] Cambios que tocan el aspecto (pestañas en el viaje, modo oscuro, ajustes, itinerario con mapa): pendientes de permiso de la usuaria
+- [ ] Sin permiso pendiente pero aún sin hacer: respuestas de la IA en streaming, reseñas propias, página de destino ampliada, modo viaje, sin conexión, diario, estadísticas del perfil, páginas legales
+- [ ] Presupuesto: lo ya guardado de actividades y restaurantes también se multiplica por las personas
+- [ ] Emergencias: mejor presentación (sin píldoras redondas), más números y muchos más países
+- [ ] Clima: que funcione con más destinos (países, regiones, varios sitios)
+- [ ] Encuesta de grupo: unas 10 preguntas y más opciones en "¿Qué queréis hacer?"
+- [ ] Modo oscuro (permitido por la usuaria)
+- [ ] Pantalla de ajustes (permitida por la usuaria)
+- [ ] Itinerario con mapa (permitido por la usuaria)
+- Pestañas en el detalle del viaje: la usuaria no las eligió, no hacer
+- Cuentas reales: la usuaria ha dicho "de momento no"
+
+## Cierre de funcionalidades por bloques (dic 2026, un bloque por turno; la usuaria da paso al siguiente)
+- [x] Importar la app a este proyecto (logo e ilustraciones recuperados)
+- [x] Bloque 1: la IA compara transportes con las cifras del comparador abierto (incluido el coche), respuesta en streaming y sugerencias según la pantalla
+- [ ] Bloque 1 (pendiente de respuesta): enseñar o no la fila "Coche" en el comparador de Transporte
+- [ ] Bloque 4a · Explorar: reseñas propias, listas guardadas personalizadas, ficha de destino ampliada (barrios, seguridad, moneda, enchufes), audio en frases útiles, moneda y cambio al crear el viaje
+- [ ] Bloque 4b · Social: chats, votaciones y gastos con flujo cerrado en local; enlace público compartido que funcione y se renueve
+- [ ] Bloque 5 · Perfil: foto de perfil, estadísticas reales, idioma y moneda funcionales, páginas legales, modo oscuro desde el perfil
+- [x] Viajes organizados en grupo: precio "por persona" claro, todos con país y fechas, días que cuadran con las fechas, se crean siempre como viaje propio con el programa de días guardado y sin duplicarse
+- [x] Precios "por persona" claros también en ofertas, actividades y recomendaciones de la IA; días de las ofertas de vuelo que cuadran con sus fechas
+- [ ] Viajes organizados en grupo: ver el detalle antes de crear (qué se va a hacer día a día, descripción del destino); ficha nueva aprobada por la usuaria
+- [ ] Emergencias: añadir el teléfono de ayuda para mujeres (violencia de género) de cada país
+
+## Cierre por pasos (16 dic 2026; la usuaria da paso a cada uno; no tocar la estética sin preguntar)
+- [x] Importar la app a este proyecto (logo e ilustraciones recuperados) y dejar el código sin avisos
+- [x] Importar de nuevo la app a este proyecto (16 dic, logo e ilustraciones recuperados, 121 pruebas pasan)
+- [x] Paso 1 (lógica): audio real en frases útiles, reglas de reseñas propias y listas guardadas, datos de barrios/seguridad/enchufes de cada destino, moneda y cambio por país
+- [x] Moneda: apartado propio dentro del viaje, como «Guía de transporte» y «Guía de idiomas» (pedido por la usuaria)
+- [x] Curiosidades del país: otro apartado igual con enchufes, palabras chulas, barrios, seguridad y curiosidades (pedido por la usuaria)
+- [x] Mapa del itinerario («Ver ruta en el mapa»): se quedaba en blanco mucho rato; ahora se abre enseguida y los planes aparecen de uno en uno, con buscador de reserva
+- [x] Paso 1: botón «Escribir opinión» en «Opiniones» con panel inferior (escribir, editar y borrar; cuenta en la nota media)
+- Listas guardadas personalizadas: la usuaria ha dicho que no; no hacer
+- [x] Paso 1: botón en la ficha de destino que abre Curiosidades (y de ahí Moneda) con ese destino ya puesto
+- [x] Paso 2 · Social: votaciones y gastos dejan aviso en el chat del grupo; chats, votaciones y gastos comprobados de principio a fin en local
+- Enlace público: la usuaria eligió «enlace nuevo cada vez» (se crea con lo último al compartir; sin enlace vivo ni Cloud)
+- «Quién paga a quién» y «Borrar votación»: la usuaria dijo que no; no hacer
+- [ ] Paso 3 · Perfil: foto de perfil (local), estadísticas reales en el perfil, páginas legales, modo oscuro desde el perfil, «Destino» fuera de las votaciones
+- [ ] Paso 3 · Moneda: selector en Ajustes; presupuesto y total del viaje en esa moneda (confirmado)
+- [ ] Guía de idiomas: más idiomas, y dentro de un viaje sale ya el idioma de su país (Francia → francés)
+- [ ] Ofertas (vuelos y actividades): ficha nueva con descripción y acción «Añadir», también desde Actividades
+- [ ] IA: la cabecera, la cruz y los selectores de viaje de la captura se quedan fijos al bajar por la conversación
+- [ ] Idioma (la usuaria eligió «toda la app traducida», por pasos): paso A base del idioma + IA + fechas + menú, perfil, ajustes y legales
+- [ ] Idioma paso B: Inicio, Mis viajes, crear viaje y detalle del viaje
+- [ ] Idioma paso C: transporte, hoteles, restaurantes, actividades, ofertas, coches y sus filtros
+- [ ] Idioma paso D: grupo, encuesta, votaciones, mensajes, amig@s, IA, guías (idiomas, moneda, curiosidades, transporte), acceso y bienvenida
+- [ ] Idioma paso E: textos de los datos de ejemplo (destinos, sitios, opiniones) y repaso final
