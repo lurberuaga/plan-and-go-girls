@@ -49,6 +49,8 @@ export type Trip = {
   days: TripDay[];
   saved: SavedItem[];
   checklist: string[];
+  /** Cosas que la viajera añade por su cuenta a la lista de equipaje. */
+  packExtras?: string[];
   /** Viaje en grupo (interruptor del detalle). */
   group?: boolean;
   /** La viajera ha marcado toda la organización como completada. */

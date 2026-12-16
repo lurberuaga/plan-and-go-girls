@@ -21,7 +21,10 @@ export const Route = createFileRoute("/extra/coches")({
 
 function Coches() {
   const state = useAppState();
-  const trip = useTripFromSearch() ?? nextTrip(state);
+  const search = Route.useSearch();
+  const linked = useTripFromSearch();
+  // Abierta desde el buscador con un destino: se enseña ese destino, no el del próximo viaje.
+  const trip = linked ?? (search.destino ? undefined : nextTrip(state));
   const [sel, setSel] = useState<FilterSelection>({});
   const [sort, setSort] = useState(carSorts[0]!.label);
   const { add, overlay } = useAddToTrip();
@@ -30,8 +33,8 @@ function Coches() {
   return (
     <AppScreen title="Coches">
       <TripSummary rows={[
-        ["Destino", trip?.city ?? "Elige un viaje"],
-        ["Fecha", trip ? formatRange(trip.start, trip.end) : "—"],
+        ["Destino", trip?.city ?? search.destino ?? "Elige un viaje"],
+        ["Fecha", trip ? formatRange(trip.start, trip.end) : search.ida ? formatRange(search.ida, search.vuelta ?? search.ida) : "—"],
         ["Recomendado", (trip?.people ?? 2) > 5 ? "Furgoneta de 9 plazas" : (trip?.people ?? 2) > 4 ? "SUV de 7 plazas" : "Compacto o berlina"],
       ]} />
       <FilterBar groups={carGroups} value={sel} onChange={setSel} sortOptions={carSorts.map((o) => o.label)} sort={sort} onSort={setSort} resultCount={list.length} quickGroup="categoria" />

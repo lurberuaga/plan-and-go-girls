@@ -12,7 +12,12 @@ const SOUTH = /rio|brasil|argentina|australia|chile/;
 const OUTSIDE_EUROPE = /vegas|estados unidos|nueva york|rio|brasil|marrakech|marruecos|argentina|australia|chile|japon|tailandia/;
 
 /** Lista de equipaje adaptada al destino, la época y las personas del viaje. */
-export function packingList(trip: Pick<Trip, "city" | "country" | "start" | "people" | "interests"> & { group?: boolean }): PackGroup[] {
+/** Grupo con lo que la viajera apunta por su cuenta. */
+export const OWN_GROUP = "Mis cosas";
+const OWN_MAX = 60;
+type PackTrip = Pick<Trip, "city" | "country" | "start" | "people" | "interests"> & { group?: boolean; packExtras?: string[] };
+
+export function packingList(trip: PackTrip): PackGroup[] {
   const place = norm(`${trip.city} ${trip.country}`);
   let month = Number(trip.start.split("-")[1]) || 0;
   if (month && SOUTH.test(place)) month = ((month + 5) % 12) + 1; // estaciones al revés
@@ -50,7 +55,26 @@ export function packingList(trip: Pick<Trip, "city" | "country" | "start" | "peo
     { title: docs?.title ?? "Documentos e imprescindibles", icon: docs?.icon ?? "badge", items: docItems },
     { title: clothes?.title ?? "Ropa y clima", icon: clothes?.icon ?? "checkroom", items: clothesItems },
     { title: tech?.title ?? "Tecnología y otros", icon: tech?.icon ?? "devices", items: techItems },
+    ...(trip.packExtras?.length ? [{ title: OWN_GROUP, icon: "backpack" as const, items: trip.packExtras }] : []),
   ];
+}
+
+/** Añade algo propio a la lista: sin vacíos ni repetidos (tampoco de lo que ya propone la lista). */
+export function addPackItem<T extends PackTrip>(trip: T, text: string): T {
+  const item = text.replace(/\s+/g, " ").trim().slice(0, OWN_MAX).trim();
+  if (!item) return trip;
+  const taken = packingList(trip).some((group) => group.items.some((existing) => norm(existing) === norm(item)));
+  return taken ? trip : { ...trip, packExtras: [...(trip.packExtras ?? []), item] };
+}
+
+/** Quita algo propio de la lista y su marca de preparado. */
+export function removePackItem<T extends PackTrip & { checklist: string[] }>(trip: T, item: string): T {
+  if (!trip.packExtras?.includes(item)) return trip;
+  return {
+    ...trip,
+    packExtras: trip.packExtras.filter((extra) => extra !== item),
+    checklist: trip.checklist.filter((key) => key !== `${OWN_GROUP}:${item}`),
+  };
 }
 
 /** Cuántos elementos de la lista están marcados (ignora marcas de listas antiguas). */

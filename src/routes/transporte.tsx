@@ -27,11 +27,12 @@ const modes: { mode: TransportMode; icon: IconName | "plane" }[] = [
 
 function Transporte() {
   const trip = useTripFromSearch();
+  const search = Route.useSearch();
   const [mode, setMode] = useState<TransportMode>("Avión");
   const [from, setFrom] = useState("Madrid");
-  const [to, setTo] = useState(trip?.city ?? "");
-  const [ida, setIda] = useState(trip?.start ?? "");
-  const [vuelta, setVuelta] = useState(trip?.end ?? "");
+  const [to, setTo] = useState(trip?.city ?? search.destino ?? "");
+  const [ida, setIda] = useState(trip?.start ?? search.ida ?? "");
+  const [vuelta, setVuelta] = useState(trip?.end ?? search.vuelta ?? "");
   const [pax, setPax] = useState(trip?.people ?? 1);
   const [results, setResults] = useState<TransportOption[] | null>(null);
   const [packs, setPacks] = useState<RoundTrip[] | null>(null);

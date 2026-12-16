@@ -156,3 +156,5 @@
 - [ ] Idioma paso C: transporte, hoteles, restaurantes, actividades, ofertas, coches y sus filtros
 - [ ] Idioma paso D: grupo, encuesta, votaciones, mensajes, amig@s, IA, guías (idiomas, moneda, curiosidades, transporte), acceso y bienvenida
 - [ ] Idioma paso E: textos de los datos de ejemplo (destinos, sitios, opiniones) y repaso final
+- [ ] Lista de equipaje: añadir cosas propias
+- [ ] Buscador del inicio: al escribir un destino sale todo lo relacionado, sin elegir tipo

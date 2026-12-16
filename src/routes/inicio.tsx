@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { AppScreen } from "@/components/app/AppScreen";
 import { Icon } from "@/components/app/Icon";
@@ -6,10 +6,12 @@ import { Chip, PgButton, SectionTitle } from "@/components/app/ui";
 import { Calendar } from "@/components/ui/calendar";
 import type { DateRange } from "react-day-picker";
 import { useAddToTrip } from "@/components/app/AddedOverlay";
-import { activities, destinations, homeCategories, restaurants } from "@/lib/data";
+import { destinations, homeCategories } from "@/lib/data";
 import { localIso, matchesDateFilter, thisMonthFilter, weekendFilter, type DateFilter } from "@/lib/filters";
 import { photo } from "@/lib/photos";
 import { actions, formatRange, nextTrip, todayIso, useAppState } from "@/lib/store";
+import { homeSearch, type SearchKind, type SearchResult } from "@/lib/homeSearch";
+import type { IconName } from "@/lib/icons";
 import { destinationInterests, destinationItems, rankDestinations } from "@/lib/recommend";
 import { norm } from "@/lib/tripContext";
 import { pageHead } from "@/lib/seo";
@@ -20,13 +22,48 @@ export const Route = createFileRoute("/inicio")({
   component: Inicio,
 });
 
+const RESULT_ICONS: Record<SearchKind, IconName> = {
+  destino: "location_on",
+  transporte: "flight",
+  hotel: "apartment",
+  coche: "directions_car",
+  restaurante: "restaurant",
+  actividad: "local_activity",
+  oferta: "local_offer",
+  grupo: "groups",
+};
+
+/** Un resultado del buscador: abre la sección que toca ya con el destino (y las fechas elegidas) puesto. */
+function ResultLink({ result: r, dates, onPick }: { result: SearchResult; dates: { ida?: string; vuelta?: string }; onPick: () => void }) {
+  const className = "flex items-center gap-3 rounded-lg p-2 hover:bg-muted";
+  const body: ReactNode = (
+    <>
+      <Icon name={RESULT_ICONS[r.kind]} className="shrink-0 text-accent" />
+      <span className="min-w-0">
+        <span className="block truncate text-body-14 font-semibold">{r.name}</span>
+        <span className="block truncate text-xs text-muted-foreground">{r.sub}</span>
+      </span>
+    </>
+  );
+  const search = { ...(r.city ? { destino: r.city } : {}), ...dates };
+  switch (r.kind) {
+    case "destino": return <Link to="/destinos/$destId" params={{ destId: r.id }} onClick={onPick} className={className}>{body}</Link>;
+    case "transporte": return <Link to="/transporte" search={search} onClick={onPick} className={className}>{body}</Link>;
+    case "hotel": return <Link to="/hoteles" search={search} onClick={onPick} className={className}>{body}</Link>;
+    case "coche": return <Link to="/extra/coches" search={search} onClick={onPick} className={className}>{body}</Link>;
+    case "restaurante": return <Link to="/restaurantes/$placeId" params={{ placeId: r.id }} onClick={onPick} className={className}>{body}</Link>;
+    case "actividad": return <Link to="/actividades/$placeId" params={{ placeId: r.id }} onClick={onPick} className={className}>{body}</Link>;
+    case "oferta": return <Link to="/ofertas/$offerId" params={{ offerId: r.id }} search={{}} onClick={onPick} className={className}>{body}</Link>;
+    case "grupo": return <Link to="/extra/grupo/$groupId" params={{ groupId: r.id }} onClick={onPick} className={className}>{body}</Link>;
+  }
+}
+
 function Inicio() {
   const state = useAppState();
   const next = nextTrip(state);
   const { addMany, overlay } = useAddToTrip();
   const [q, setQ] = useState("");
   const [focused, setFocused] = useState(false);
-  const [kind, setKind] = useState<"todo" | "destino" | "actividad" | "restaurante" | "hotel">("todo");
   const [calOpen, setCalOpen] = useState(false);
   const [filter, setFilter] = useState<DateFilter | null>(null);
   const [shortcut, setShortcut] = useState<string>("");
@@ -37,16 +74,7 @@ function Inicio() {
   const selectedDates = filter?.mode === "range" ? { ida: filter.start, vuelta: filter.end } : {};
   const recommendationMonth = filter?.mode === "range" ? Number(filter.start.slice(5, 7)) : Number(todayIso().slice(5, 7));
 
-  const results = useMemo(() => {
-    const query = norm(q);
-    if (!query) return null;
-    return [
-      ...destinations.map((d) => ({ id: d.id, name: d.city, sub: d.country, kind: "destino" as const })),
-      ...destinations.map((d) => ({ id: d.id, name: `Hoteles en ${d.city}`, sub: d.country, kind: "hotel" as const })),
-      ...restaurants.map((r) => ({ id: r.id, name: r.name, sub: r.city, kind: "restaurante" as const })),
-      ...activities.map((a) => ({ id: a.id, name: a.name, sub: a.city, kind: "actividad" as const })),
-    ].filter((r) => (kind === "todo" || r.kind === kind) && norm(`${r.name} ${r.sub}`).includes(query)).slice(0, 8);
-  }, [q, kind]);
+  const results = useMemo(() => (norm(q) ? homeSearch(q) : null), [q]);
 
   const interests = state.survey["actividades"] ?? [];
   const recs = rankDestinations(destinations.filter((d) => matchesDateFilter(d.bestMonths, filter)), { interests, month: recommendationMonth, trips: state.trips });
@@ -87,31 +115,21 @@ function Inicio() {
           </div>
         )}
         {results && (
-          <ul className="pg-card absolute inset-x-0 top-12 z-20 max-h-72 overflow-auto p-1">
-            <li className="flex gap-1.5 overflow-x-auto p-1">
-              {([["todo", "Todo"], ["destino", "Destinos"], ["actividad", "Actividades"], ["restaurante", "Restaurantes"], ["hotel", "Hoteles"]] as const).map(([k, l]) => (
-                <Chip key={k} active={kind === k} onClick={() => setKind(k)}>{l}</Chip>
-              ))}
-            </li>
-            {results.map((r) => (
-              <li key={`${r.kind}-${r.id}`}>
-                <Link
-                  to={r.kind === "hotel" ? "/hoteles" : r.kind === "destino" ? "/destinos/$destId" : r.kind === "restaurante" ? "/restaurantes/$placeId" : "/actividades/$placeId"}
-                  params={r.kind === "hotel" ? {} : r.kind === "destino" ? { destId: r.id } : { placeId: r.id }}
-                  search={r.kind === "hotel" ? { destino: r.name.replace("Hoteles en ", ""), ...selectedDates } : {}}
-                  onClick={() => actions.addRecent(q)}
-                  className="flex items-center gap-3 rounded-lg p-2 hover:bg-muted"
-                >
-                  <Icon name={r.kind === "hotel" ? "apartment" : r.kind === "destino" ? "location_on" : r.kind === "restaurante" ? "restaurant" : "local_activity"} className="text-accent" />
-                  <span className="min-w-0">
-                    <span className="block truncate text-body-14 font-semibold">{r.name}</span>
-                    <span className="block text-xs text-muted-foreground">{r.sub}</span>
-                  </span>
-                </Link>
-              </li>
+          <div className="pg-card absolute inset-x-0 top-12 z-20 max-h-[26rem] overflow-auto p-1">
+            {results.map((section) => (
+              <section key={section.kind} aria-label={section.label}>
+                <h2 className="px-2 pt-2 text-caption-10 font-bold uppercase tracking-wide text-muted-foreground">{section.label}</h2>
+                <ul>
+                  {section.results.map((r) => (
+                    <li key={`${r.kind}-${r.id}`}>
+                      <ResultLink result={r} dates={selectedDates} onPick={() => actions.addRecent(q)} />
+                    </li>
+                  ))}
+                </ul>
+              </section>
             ))}
-            {results.length === 0 && <li className="p-3 text-center text-body-14 text-muted-foreground">Sin resultados para “{q}”.</li>}
-          </ul>
+            {results.length === 0 && <p className="p-3 text-center text-body-14 text-muted-foreground">Sin resultados para “{q}”.</p>}
+          </div>
         )}
       </div>
       {label && !calOpen && (

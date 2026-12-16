@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { packedCount, packingList } from "@/lib/packing";
+import { OWN_GROUP, addPackItem, packedCount, packingComplete, packingList, removePackItem } from "@/lib/packing";
 
 const base = { city: "Londres", country: "Reino Unido", start: "2026-12-26", people: 2, interests: "Cultura" };
+const own: Parameters<typeof packingList>[0] & { checklist: string[] } = { ...base, checklist: [] };
 const all = (t: Parameters<typeof packingList>[0]) => packingList(t).flatMap((g) => g.items);
 
 describe("lista de equipaje adaptada", () => {
@@ -30,5 +31,25 @@ describe("lista de equipaje adaptada", () => {
   it("solo cuenta lo marcado de la lista actual", () => {
     const groups = packingList(base);
     expect(packedCount(groups, ["Ropa y clima:Pijama", "Ropa y clima:Bañador y toalla"])).toBe(1);
+  });
+  it("lo que añade la viajera aparece en 'Mis cosas' y cuenta para completar la maleta", () => {
+    const trip = addPackItem(own, "  Cámara   de fotos ");
+    expect(packingList(trip).at(-1)).toMatchObject({ title: OWN_GROUP, items: ["Cámara de fotos"] });
+    const rest = packingList(base).flatMap((g) => g.items.map((i) => `${g.title}:${i}`));
+    expect(packingComplete(trip, rest)).toBe(false);
+    expect(packingComplete(trip, [...rest, `${OWN_GROUP}:Cámara de fotos`])).toBe(true);
+  });
+  it("no añade textos vacíos ni cosas repetidas", () => {
+    const trip = addPackItem(own, "Cámara");
+    expect(addPackItem(trip, "   ")).toBe(trip);
+    expect(addPackItem(trip, "camara")).toBe(trip);
+    expect(addPackItem(trip, "Pijama")).toBe(trip);
+  });
+  it("quitar algo propio también quita su marca", () => {
+    const trip = { ...addPackItem(own, "Cámara"), checklist: [`${OWN_GROUP}:Cámara`, "Ropa y clima:Pijama"] };
+    const after = removePackItem(trip, "Cámara");
+    expect(after.packExtras).toEqual([]);
+    expect(after.checklist).toEqual(["Ropa y clima:Pijama"]);
+    expect(all(after)).not.toContain("Cámara");
   });
 });

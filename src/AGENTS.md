@@ -1,0 +1,40 @@
+# src: project rules
+
+- App state (user, trips, saved items, checklist) lives in `src/lib/store.ts` with localStorage; keep trip rules as pure functions there so they stay testable and a real backend can replace storage later.
+- Every "Añadido a tu viaje" confirmation goes through `useAddToTrip` in `AddedOverlay.tsx`, so all sections share one confirmation and undo.
+- Custom font-size utilities (`text-title-*`, `text-body-14`, `text-caption-10`) must stay registered in `cn()`'s tailwind-merge config, otherwise they silently strip text colors.
+- Sub-pages of a detail page use the trailing-underscore route form (`$tripId_.preparar`) because the detail pages render no `<Outlet />`.
+- List filters use `FilterBar` (`FilterSheet.tsx`) with group definitions and value getters in `src/lib/filterSets.ts`; matching logic stays pure in `src/lib/filters.ts` (OR within a group, AND across groups) so every section filters the same way and is testable.
+- The group-trip survey's common itinerary is computed by pure functions in `src/lib/groupPlan.ts`, so voting rules can be tested and later fed by real members' answers.
+- `PhoneFrame` shows the iPhone frame only under the `device:` variant (screens at least 640px wide and tall); on any phone, including landscape, the app fills the screen (capped width). The screen element scrolls (`#app-scroll`, registered in the router's `scrollToTopSelectors`) and its `transform` keeps `fixed` overlays inside, so overlays must use `fixed inset-0` and percentage heights, not viewport units.
+- The AI chat POSTs to the `/api/ia` server route (input schema in `src/lib/ai.schema.ts`, logic in `ai.server.ts`), which streams the strict-JSON answer (`text` first, then days, recs, destinations) as plain text; the chat shows `partialText()` while it arrives and falls back to local answers when the call fails, so the screen never breaks.
+- Screen content remounts once after hydration (`__root.tsx`), because saved data loads from localStorage after the first paint; derive trip-dependent values at render time instead of copying them into `useState` on first render.
+- The packing list is computed by pure functions in `src/lib/packing.ts` from the trip (destination, season, people, interests); checklist keys stay `<group title>:<item>`.
+- `useEffect` callbacks use a block body and return nothing but a cleanup: `scrollIntoView` returns a promise in current Chrome, and returning it crashes the screen on unmount.
+- `initialState` has no trips; the design's sample trips live in `demoState` for tests only, so real users never see them.
+
+- Trip organization progress is defined only by `PROGRESS_STEPS` in `store.ts`; screens render steps from it so the bar and the step list never disagree.
+- Trip phase (upcoming / in progress / past) comes from `tripPhase()`; `Trip.status` stays two-valued because saved data and the add-to-trip picker rely on it.
+- Password rules live in `src/lib/password.ts` so every password form validates the same way.
+- Creating a trip navigates straight to the trip detail page; there is no intermediate "what to book" screen (user rejected it).
+- Anything added while no trip exists goes through `createWith` in `useAddToTrip`: items wait in `state.pending` and `/mis-viajes/nuevo?guardar=1` (prefilled with place and dates) saves them into the new trip, so no "add" flow ends without the item saved.
+- Friends are ids in `state.friends`; Mensajes and trip invitations list only those, so a new account starts with none. Favorites are `{kind,id}` in `state.favorites`, toggled only through `FavoriteButton`.
+- Extra activities are declared in the compact `moreActivities` table in `data.ts` and expanded into `Place` objects, to keep the catalogue short to edit.
+- Itinerary conflicts, trip reminders and shared-expense balances are pure functions in `src/lib/planning.ts`, so the trip screen only renders them and the rules stay testable.
+- Trip climate comes from Open-Meteo through `getTripClimate`: average the same dates over the last five complete years and always label it as historical, never as a forecast.
+- Saved-item totals use `unitPrice` per night or inclusive rental day and `pricePerPerson` for per-person prices; friend chats persist in `state.friendChats` and Mensajes previews derive from their last real message.
+- `navStack.ts` collapses a push to an already-open screen into a history jump back to it, so closing never reopens a closed screen; navigate with `replace` after create/delete.
+- The group survey skips `TRIP_FIXED_QUESTIONS` when opened from a trip (`questionsFor`/`hasAnswered(m, true)`); never pass `hasAnswered` bare to `filter`.
+- Budget rows come from `budgetLines`; every add site flags per-person prices with `pricePerPerson`.
+- `TripPrefill` (`personas`, `quien`, `intereses`) carries an experience's details into the create-trip wizard.
+- `encodeSharedTrip(trip, { organization: true })` adds saved items for the group link; never docs, notes or expenses.
+- AI itinerary proposals are applied or discarded (`discardAiProposal`); the AI request always carries `profile`.
+- AI screen context is pure in `src/lib/aiContext.ts`: the open transport comparator (`setActiveCompare`, session only) is sent to the AI as figures, and quick suggestions come from `suggestionsFor(origin screen, city, compare)`; the car row is AI-only until the user approves showing it.
+- Organized group trips (`groupTrips`) always become their own trip through `createWith` with `groupTripPrefill` (`src/lib/groupTrips.ts`), never an item inside another trip; the wizard fills `days` with `buildItinerary` when a pending item is `grupo`, and `days` in the data must equal the inclusive day count of its dates.
+- Own reviews are written only through `ReviewSheet` (button under «Opiniones» in `PlaceDetail`); saved lists exist as pure logic in `collections.ts` but have no screen (user rejected showing them).
+- `/extra/curiosidades` and `/extra/moneda` prefill from the trip (`?viaje=`) or, without one, from `?destino=`; the destination page links there instead of repeating that info.
+- Group system notices (poll opened/closed, expense added) go through `notifyGroup` in `src/lib/groupChat.ts`; it writes only for trips with `group`, so solo trips never get a chat.
+- Offer cards and `/ofertas/$offerId` share `offerSavedItem` and `offerTripPrefill` from `src/lib/offers.ts`, so both entry points save the same item and trip details; organized-trip detail pages reuse the existing `groupTrip*` helpers and duplicate guard.
+- Only the AI chat uses `AppScreen fixedHeader`: a sticky header is bounded by the screen's flex item and scrolls away, while the fixed header uses `--device-inset-top` to stay below the desktop status bar and its spacer preserves the existing layout.
+- Own packing items are `Trip.packExtras`, shown by `packingList` as the last group (`OWN_GROUP`), so the counter and the trip's "Equipaje" step include them without extra rules.
+- The home search is the pure `homeSearch()` in `src/lib/homeSearch.ts`: one query returns every related section grouped, with no type picker and no result cap (user asked for this).
